@@ -1,5 +1,10 @@
 # **Bixbyite -- magnetic**
 
+### Getting started on `analysis.sns.gov`
+1. Open a terminal (Ctrl+Alt+T)
+2. Create a directory on your Desktop `mkdir ~/Desktop/Workshop/`
+3. Copy over CIF and data files `cp /SNS/software/scd/examples/bixbyite.* ~/Desktop/Workshop/`
+4. Launch rmc-discord `/SNS/software/scd/rmc-discord.sh`
 
 ## **RMC refinement**
 
@@ -15,6 +20,7 @@ To define a supercell, it is first necessary to construct a unit cell from the a
 
 1. Begin by loading a crystallographic information file (CIF) or magnetic CIF file
   - The button is located on the upper left corner of window *Load CIF*.
+  - Choose `bixbyite.cif`.
   - The parameters are extracted from the CIF file and populated into two tables.
     - The left hand table displays all atoms in the unit supercell.
     - The right hand table gives the basic atom site information.
@@ -31,7 +37,9 @@ To define a supercell, it is first necessary to construct a unit cell from the a
           If available, *Magnetic parameters* allows the magnetic ion to be chosen along with the magnetic moment component along the crystal axes.
           If a valid  `.mcif` is used, the magnetic symmetry will be accounted for. The $$g$$-factor can also be specified.
      - Select *Magnetic parameters*, choose $$\mathrm{Fe3+}$$ and $$\mathrm{Mn3+}$$ ions and deactivate site 3 since oxygen is nonmagnetic.
-     - Create a supercell with size $$N_1=4$$, $$N_2=4$$, and $$N_3=4$$ by entering the number of cells along each crystal axes.
+     - Update the occupancy of the Fe-rich site at $$(0,0,0)$$ to 1.0 and deactivate the Mn-deficient part.
+     - Update the occupancy of the Mn site at $$(0,0.75,z)$$ to 1.0 and deactivate Fe part.
+     - Create a supercell with size $$N_1=4$$, $$N_2=4$$, and $$N_3=4$$ by entering the number of cells along each crystal axes. 
 3. Optionally save the CIF file of the supercell and visualize it in external program [VESTA](https://jp-minerals.org/vesta/en/)
 
 <p align="center">
@@ -54,6 +62,7 @@ Once a supercell is defined, the experimental data can be loaded and preprocesse
 
 1. Load a NeXus (NXS) with the diffuse scattering data
   - The button is located on the upper left corner of window *Load NeXus file*.
+  -  Choose `bixbyite.nxs`.
   - The loaded data are displayed as three separate reciprocal space slices: $$(0kl)$$, $$(h0l)$$, and $$(hk0)$$.
     - The table displays the binning information along each reciprocal space dimension.
     - The tabs give basic options for rebinning, cropping, and punching out Bragg peaks.
@@ -68,12 +77,12 @@ Once a supercell is defined, the experimental data can be loaded and preprocesse
      - The *Centered at integer* check boxes give only the options where the binning is centered over each integer $$h$$, $$k$$, and $$l$$.
   - The *Crop* table allows the $$h$$-, $$k$$-, and $$l$$-range to be specified.
      - The *Reset* button resets the binning and cropping to the original values of the loaded data.
-  - Rebin the data to $$0.08\times0.08\times0.08$$ and crop to 0-4 along each dimension.
+  - Rebin the data to $$0.2\times0.2\times0.2$$ and crop to -4 to 4 along each dimension.
 3. Remove the Bragg peaks
   - Select the *Centering* of the crystal (*I* for body centering).
-  - Choose between *Box* and *Ellipsoid*.
-  - Choose the size for each radius in number of pixels.
-  - Decrease the *Outlier* parameter to remove more data.
+  - Optionally, choose between *Box* and *Ellipsoid*.
+  - Choose the size for each radius in number of pixels, for exampe 2 pixels.
+  - Optionally, decrease the *Outlier* parameter to remove more data.
   - The *Punch* can be done in multiple passes.
   - The removal can be *Reset*.
 
@@ -96,11 +105,14 @@ Setup and run a refinement.
   - Under each corresponding tab is a set of options relevant to that disorder type.
   - Choose *Magnetic* and leave the check box marked for *Fixed moment*
 2. Set the refinement temperature prefactor and decay constant
-  - The temperature *Prefactor* is the initial temperature.
-  - The decay *Constant* is the rate at which the temperature decreases with each move as a Newtonian cooling function.
-3. Choose between a single run or *Batch* job by specifying the number of runs.
+  - The temperature *Prefactor* is the initial temperature. 
+  - Start at `1e+4`.
+  - The decay *Constant* is the rate at which the temperature decreases with each move as a Newtonian cooling function. - Start at `1e-3`.
+3. Choose between a single run or *Batch* job by specifying the number of runs
+  - More runs can be averaged together to improve statistics.
 4. Choose the Gaussian filter size for each $$h$$, $$k$$, and $$l$$ size in number of pixels
   - Using Gaussian filtering reduces the noise at the expense of increasing the time of the refinement.
+  - Choose `1.0`x`1.0`x`1.0` to start.
 5. Start the refinement by clicking *Run*
   - The refinement may be stopped by clicking *Stop*.
   - Once stopped, the refinement may be continued or *Reset* for a new refinement.
@@ -138,7 +150,7 @@ After completing a refinement, the pair correlations can be calculated.
 2. Calculate the one-dimensional and three-dimensional correlations
   - In the upper right of each tab are the different correlation options: *Magnetic*, *Occupancy*, and *Displacement*
     - Select *Magnetic* type to and click *Calculate* to obtain the correlations.
-    - Increase the *Fraction* to 0.175.
+    - Increase the *Fraction* to 0.5.
   - In the upper left of each tab is the option to plot the *Correlations* or *Collinearity* (if *Magnetic* or *Displacement*).
   - In the bottom left is the option to plot in *Linear* or *Logarithmic* scale.
 
@@ -153,8 +165,8 @@ Crystal tab
 </p>
 
 **Hints**
-- Start with a small *Fraction* (e.g. 0.125) and gradually increase it by increments of 0.025 to 0.05 to extend the cutoff distance of pair correlation calculation.
-   - Specifying too large a fraction will consume more memory than may be available.
+- Start with a small *Fraction* (e.g. 0.125) and gradually increase it by small increments up to 1.0 to extend the cutoff distance of pair correlation calculation.
+   - Specifying too large a fraction will take more time and consume more memory than may be available.
 - Increase the *Tolerance* (e.g. 1e-4 to 1e-3) if more unique pairs by separation vector are identified than actually exist.
    - Unique pairs are identified by common atom pair type and separation distance(s).
 
