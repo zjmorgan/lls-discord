@@ -170,3 +170,6 @@ docs/source/modules.rst
 # Test structures
 !tests/data/*.cif
 !tests/data/*.mcif
+
+# Example script outputs
+results/
