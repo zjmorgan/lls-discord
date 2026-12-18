@@ -49,8 +49,8 @@ import numpy as np
 from discord.material import Crystal as DTCrystal
 from discord.disorder import DisorderModel, ReplicaExchange, SiteGraph, correlations, scattering
 from discord.parameters.constants import kB
-from rmc_discord.crystal.tables import scattering_length
-from rmc_discord.data.volume import Volume, save
+from lls_discord.crystal.tables import scattering_length
+from lls_discord.data.volume import Volume, save
 
 a = 3.6
 N = 16

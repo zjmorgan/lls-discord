@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from rmc_discord.pairs.structure import lattice_vectors, parse_symop
+from lls_discord.pairs.structure import lattice_vectors, parse_symop
 
 from conftest import requires_tb5ru6sn18
 
@@ -68,7 +68,7 @@ def test_tb5ru6sn18_sites(tb5ru6sn18):
 
 def test_b_iso_is_converted_to_u(tmp_path):
     from conftest import FIXTURES
-    from rmc_discord.pairs import Structure
+    from lls_discord.pairs import Structure
 
     text = (FIXTURES / "split_tetragonal.cif").read_text()
     text = text.replace(
@@ -86,7 +86,7 @@ def test_hexagonal_uani_is_isotropic_in_plane(tmp_path):
     frame the tensor must be isotropic in the basal plane, and it must
     stay so on every symmetry-equivalent position."""
 
-    from rmc_discord.pairs import Structure
+    from lls_discord.pairs import Structure
 
     cif = """data_hex
 _cell_length_a 9.7

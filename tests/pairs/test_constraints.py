@@ -1,20 +1,20 @@
 import numpy as np
 import pytest
 
-from rmc_discord.pairs.constraints import (
+from lls_discord.pairs.constraints import (
     homometric_groups,
     parameterize,
     sum_rule_rows,
     tie_rows,
 )
-from rmc_discord.pairs.correlations import (
+from lls_discord.pairs.correlations import (
     covariance_from_configurations,
     fixed_cluster_orbits,
 )
-from rmc_discord.pairs.refine import refine
-from rmc_discord.pairs.rules import find_clusters
-from rmc_discord.pairs.design import design_matrix
-from rmc_discord.pairs.symmetry import orbit_average, pair_orbits
+from lls_discord.pairs.refine import refine
+from lls_discord.pairs.rules import find_clusters
+from lls_discord.pairs.design import design_matrix
+from lls_discord.pairs.symmetry import orbit_average, pair_orbits
 
 from conftest import requires_tb5ru6sn18
 
@@ -127,7 +127,7 @@ def test_participation_scan_finds_correlated_unit(complete_pairs):
     """Correlated split pairs: the model with the pairs participating
     must beat the uncorrelated null model on held-out positions."""
 
-    from rmc_discord.pairs.participation import participation_scan
+    from lls_discord.pairs.participation import participation_scan
 
     structure, sites, clusters = complete_pairs
     orbits = pair_orbits(structure, sites, 9.0)
@@ -158,8 +158,8 @@ def test_unit_rules_hold_for_rigid_groups():
     """Configurations where each CO3-like group is wholly present or
     absent satisfy the unit equalities exactly."""
 
-    from rmc_discord.pairs import Structure
-    from rmc_discord.pairs.constraints import unit_rows
+    from lls_discord.pairs import Structure
+    from lls_discord.pairs.constraints import unit_rows
 
     a = 6.0
     r = 1.3 / a
@@ -200,7 +200,7 @@ def test_unit_rules_hold_for_rigid_groups():
 def test_null_space_matches_scipy(shape, rank):
     import scipy.linalg
 
-    from rmc_discord.pairs.constraints import null_space
+    from lls_discord.pairs.constraints import null_space
 
     rng = np.random.default_rng(0)
     A = rng.normal(size=(shape[0], rank)) @ rng.normal(size=(rank, shape[1]))
@@ -216,7 +216,7 @@ def test_tie_elimination_matches_dense_solution():
     # pair ties (with scales, a consistent and an inconsistent cycle), a sum rule and fixed values
     import scipy.linalg
 
-    from rmc_discord.pairs.constraints import parameterize
+    from lls_discord.pairs.constraints import parameterize
 
     rng = np.random.default_rng(1)
     n = 40

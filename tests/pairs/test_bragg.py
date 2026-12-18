@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from rmc_discord.pairs import Structure
-from rmc_discord.pairs.bragg import (
+from lls_discord.pairs import Structure
+from lls_discord.pairs.bragg import (
     Profile,
     bragg_design,
     fit_profile,

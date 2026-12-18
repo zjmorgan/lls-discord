@@ -24,11 +24,11 @@ from pathlib import Path
 
 import numpy as np
 
-from rmc_discord.crystal.structure import Crystal
-from rmc_discord.pairs import Structure
-from rmc_discord.pairs.constraints import parameterize
-from rmc_discord.pairs.sampling import from_volume
-from rmc_discord.pairs.workflow import ModelSpec, PairModel
+from lls_discord.crystal.structure import Crystal
+from lls_discord.pairs import Structure
+from lls_discord.pairs.constraints import parameterize
+from lls_discord.pairs.sampling import from_volume
+from lls_discord.pairs.workflow import ModelSpec, PairModel
 
 from bixbyite_figure import BRAGG_RADIUS, HELD_OUT, MOMENTS, OUT, OUTLIER, Q_RANGE, ROOT, load, setup
 

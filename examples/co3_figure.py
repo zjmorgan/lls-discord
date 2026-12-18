@@ -26,14 +26,14 @@ import numpy as np
 
 import figstyle
 
-from rmc_discord.crystal.cif import read_cif
-from rmc_discord.crystal.structure import Crystal
-from rmc_discord.data import volume as vol
-from rmc_discord.pairs import Structure
-from rmc_discord.pairs.sampling import from_volume
-from rmc_discord.pairs.constraints import parameterize
-from rmc_discord.pairs.twins import operator_weights
-from rmc_discord.pairs.workflow import Block, ModelSpec, PairModel
+from lls_discord.crystal.cif import read_cif
+from lls_discord.crystal.structure import Crystal
+from lls_discord.data import volume as vol
+from lls_discord.pairs import Structure
+from lls_discord.pairs.sampling import from_volume
+from lls_discord.pairs.constraints import parameterize
+from lls_discord.pairs.twins import operator_weights
+from lls_discord.pairs.workflow import Block, ModelSpec, PairModel
 
 ROOT = Path.home() / "git/discordant-parsimony/local_data/Ba3Co2O6_CO3_0p7_50K"
 OUT = Path("results")
@@ -85,7 +85,7 @@ def load(subtract=None):
     out.signal[empty], out.variance[empty] = np.nan, np.nan  # subtracted, they would read -background with its tiny error
     # aluminium rings, found in the unsubtracted sample: the can's rings are stronger than what reaches them through
     # the sample, so subtracted they turn negative, which the ring finder (positive excess) would miss
-    from rmc_discord.pairs.selection import powder_ring_mask
+    from lls_discord.pairs.selection import powder_ring_mask
 
     index = np.argwhere(~empty)
     h = sample.hkl(index)
@@ -250,7 +250,7 @@ def fit(models, cells_values, size, ridges=(0.0,), subtract=None):
 
     pen = None
     if SMOOTH:  # pseudo-observations Laplacian(pair model) = 0 at the independent Bragg-punched bins
-        from rmc_discord.pairs.selection import canonical, laue_operators
+        from lls_discord.pairs.selection import canonical, laue_operators
 
         hm = obs.info["masked"]["bragg"]
         hm = np.unique(canonical(hm, structure, operators=laue_operators(structure, extra=EXTRA)), axis=0)

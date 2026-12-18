@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from rmc_discord.pairs.constraints import stack_parameterizations
-from rmc_discord.pairs.sampling import Observations
-from rmc_discord.pairs.workflow import ModelSpec, PairModel
+from lls_discord.pairs.constraints import stack_parameterizations
+from lls_discord.pairs.sampling import Observations
+from lls_discord.pairs.workflow import ModelSpec, PairModel
 
 
 def observations(h, y, sigma, held):
@@ -104,8 +104,8 @@ def fcc_mixed(U=0.004):
     import tempfile
     from pathlib import Path
 
-    from rmc_discord.crystal.structure import Crystal
-    from rmc_discord.pairs import Structure
+    from lls_discord.crystal.structure import Crystal
+    from lls_discord.pairs import Structure
 
     cif = f"""data_x
 _cell_length_a 3.6
@@ -165,7 +165,7 @@ def test_mixed_site_displacive_channels_have_no_null_directions():
 
 
 def test_identifiability_ties_join_indistinguishable_orbits(tetragonal):
-    from rmc_discord.pairs.normal import NormalEquations
+    from lls_discord.pairs.normal import NormalEquations
 
     model = PairModel(tetragonal, ModelSpec(r_max=6.0, cluster_distance=1.0, collapse=False))
     block = model.blocks[0]
@@ -185,8 +185,8 @@ def test_identifiability_ties_join_indistinguishable_orbits(tetragonal):
 
 def test_identifiability_ties_respect_existing_ties(tetragonal):
     # a data tie c_b = 2 c_a on orbits already tied c_a = c_b would force both to zero
-    from rmc_discord.pairs.constraints import parameterize
-    from rmc_discord.pairs.normal import NormalEquations
+    from lls_discord.pairs.constraints import parameterize
+    from lls_discord.pairs.normal import NormalEquations
 
     model = PairModel(tetragonal, ModelSpec(r_max=6.0, cluster_distance=1.0))
     block = model.blocks[0]
@@ -209,7 +209,7 @@ def test_identifiability_ties_respect_existing_ties(tetragonal):
 def test_collapsed_groups_recover_weighted_means(tetragonal):
     # without Debye-Waller factors, orbits with the same pair vectors have proportional columns
     # (b_i b_j): the data fix only the weighted group sums, which the collapsed fit recovers
-    from rmc_discord.pairs.workflow import group_means
+    from lls_discord.pairs.workflow import group_means
 
     full = PairModel(tetragonal, ModelSpec(r_max=6.0, cluster_distance=1.0, thermal=False, collapse=False))
     model = PairModel(tetragonal, ModelSpec(r_max=6.0, cluster_distance=1.0, thermal=False))
@@ -231,7 +231,7 @@ def test_collapsed_groups_recover_weighted_means(tetragonal):
 
 
 def test_collapse_keeps_constraint_separated_members():
-    from rmc_discord.pairs.constraints import collapse_parameterization, parameterize
+    from lls_discord.pairs.constraints import collapse_parameterization, parameterize
 
     # c0 + c1 tied in one group, but c1 = 2 c2 links c1 to an independent group: stays resolvable
     par = parameterize(3, None, np.array([[0.0, 1.0, -2.0]]))
@@ -277,7 +277,7 @@ def test_realizability_report(tetragonal):
 
 @pytest.mark.parametrize("after", [0, 3])
 def test_fit_can_be_cancelled(tetragonal, after):
-    from rmc_discord.pairs.workflow import FitCancelled
+    from lls_discord.pairs.workflow import FitCancelled
 
     model = PairModel(tetragonal, ModelSpec(r_max=6.0, cluster_distance=1.0, size_effect=True))
     obs, _ = synthetic(model, np.random.default_rng(3))

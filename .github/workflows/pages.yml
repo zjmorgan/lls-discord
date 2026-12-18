@@ -2,7 +2,7 @@ name: Build and Deploy Docs
 
 on:
   push:
-    branches: ["master"]
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -30,7 +30,7 @@ jobs:
         uses: conda-incubator/setup-miniconda@v3
         with:
           environment-file: docs/environment.yml
-          activate-environment: rmc-discord-docs
+          activate-environment: lls-discord-docs
           miniforge-version: latest
           auto-activate-base: false
 
@@ -43,7 +43,7 @@ jobs:
           QT_API: pyside6
           MPLBACKEND: agg
         run: |
-          sphinx-apidoc -o docs/source src/rmc_discord
+          sphinx-apidoc -o docs/source src/lls_discord
           sphinx-build -b html docs docs/_build/html
 
       - name: Set up Pages

@@ -1,11 +1,11 @@
 import numpy as np
 import pytest
 
-from rmc_discord.crystal.tables import ELECTRON_RADIUS, xray_form_factor, xray_key
-from rmc_discord.pairs import Structure
-from rmc_discord.pairs.design import design_matrix, displacement_design_matrix, size_effect_design_matrix
-from rmc_discord.pairs.symmetry import tensor_orbits, vector_orbits
-from rmc_discord.pairs.workflow import ModelSpec, PairModel
+from lls_discord.crystal.tables import ELECTRON_RADIUS, xray_form_factor, xray_key
+from lls_discord.pairs import Structure
+from lls_discord.pairs.design import design_matrix, displacement_design_matrix, size_effect_design_matrix
+from lls_discord.pairs.symmetry import tensor_orbits, vector_orbits
+from lls_discord.pairs.workflow import ModelSpec, PairModel
 
 from test_workflow import synthetic
 
@@ -17,8 +17,8 @@ def test_ion_labels_and_table_keys():
 
 
 def test_ions_from_the_crystal():
-    from rmc_discord.crystal.cif import AsymmetricSite
-    from rmc_discord.crystal.structure import Crystal
+    from lls_discord.crystal.cif import AsymmetricSite
+    from lls_discord.crystal.structure import Crystal
 
     sites = [AsymmetricSite("Cr1", "Cr3+", np.zeros(3), 1.0, U=None, U_iso=0.005),
              AsymmetricSite("Cl1", "Cl-", np.array([0.5, 0.2, 0.1]), 1.0, U=None, U_iso=0.01)]
@@ -45,7 +45,7 @@ def brute_force(h, orbits, sites, structure, kind="occupancy", fields=None):
         A = np.zeros((len(h), orbits.n_orbits))
         np.add.at(A.T, orbits.orbit, X.T)
         return A
-    from rmc_discord.pairs.symmetry import coefficient_slots
+    from lls_discord.pairs.symmetry import coefficient_slots
 
     shape = (3,) if kind == "size" else (3, 3)
     index, value = coefficient_slots(fields, len(orbits), shape)
@@ -63,7 +63,7 @@ def brute_force(h, orbits, sites, structure, kind="occupancy", fields=None):
 def test_xray_columns_match_direct_summation(tetragonal, backend):
     sites = tetragonal.sites(radiation="xray")
     active = sites.select(sites.partial())
-    from rmc_discord.pairs.symmetry import pair_orbits
+    from lls_discord.pairs.symmetry import pair_orbits
 
     orbits = pair_orbits(tetragonal, active, 5.0)
     h = np.random.default_rng(0).uniform(-3, 3, (60, 3))
@@ -85,7 +85,7 @@ def test_xray_columns_match_direct_summation(tetragonal, backend):
 
 def test_xray_model_fit_and_forward(tetragonal):
     pytest.importorskip("finufft")
-    from rmc_discord.pairs.fast import forward
+    from lls_discord.pairs.fast import forward
 
     spec = dict(r_max=6.0, cluster_distance=1.0, size_effect=True, displacement=True, radiation="xray")
     model = PairModel(tetragonal, ModelSpec(**spec))
@@ -102,8 +102,8 @@ def test_xray_model_fit_and_forward(tetragonal):
 
 
 def test_xray_factored_units(carbonate_crystal):
-    from rmc_discord.pairs.constraints import stack_parameterizations
-    from rmc_discord.pairs.normal import parameter_transform
+    from lls_discord.pairs.constraints import stack_parameterizations
+    from lls_discord.pairs.normal import parameter_transform
 
     model = PairModel(Structure.from_crystal(carbonate_crystal),
                       ModelSpec(r_max=7.0, size_effect=True, extra=("y, x, z",), radiation="xray"))

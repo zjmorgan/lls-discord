@@ -26,11 +26,11 @@ import numpy as np
 
 import figstyle
 
-from rmc_discord.crystal.structure import Crystal
-from rmc_discord.data import volume as vol
-from rmc_discord.pairs import Structure
-from rmc_discord.pairs.sampling import from_volume
-from rmc_discord.pairs.workflow import ModelSpec, PairModel
+from lls_discord.crystal.structure import Crystal
+from lls_discord.data import volume as vol
+from lls_discord.pairs import Structure
+from lls_discord.pairs.sampling import from_volume
+from lls_discord.pairs.workflow import ModelSpec, PairModel
 
 ROOT = Path.home() / "git/discordant-parsimony/local_data/CrCl3"
 OUT = Path("results")
@@ -83,7 +83,7 @@ def fit(ranges, smooth=(SMOOTH,)):
     print(f"{obs.info['bragg']} Bragg bins punched", flush=True)
     print(f"{obs.info['bins']} measured bins -> {len(obs)} merged ({obs.held.sum()} held out)", flush=True)
     # independent Bragg-masked bins (asymmetric unit of the twinned Laue group) for the smoothness rows
-    from rmc_discord.pairs.selection import canonical, laue_operators
+    from lls_discord.pairs.selection import canonical, laue_operators
 
     hm = obs.info["masked"]["bragg"]
     hm = np.unique(canonical(hm, structure, operators=laue_operators(structure)), axis=0)
@@ -130,7 +130,7 @@ def fit(ranges, smooth=(SMOOTH,)):
 def punched(volume, structure, reference=None):
     """The fit's Bragg mask on the volume grid (same Q range, domains and Tukey fences as from_volume)."""
 
-    from rmc_discord.pairs.selection import bragg_mask
+    from lls_discord.pairs.selection import bragg_mask
 
     valid = np.isfinite(volume.signal) & np.isfinite(volume.variance) & (volume.variance > 0)
     index = np.argwhere(valid)
@@ -285,7 +285,7 @@ def plot(rng, difference=True, punch=True, lam=SMOOTH, split="diagonal"):
         labels = (r"$I_{100\,\mathrm{K}} + \Delta I_\mathrm{calc}$", r"$I_{18\,\mathrm{K}}$")
         cblabel = r"Intensity, $I$ (arb. unit)"
     if punch:  # blank the observed bins inside the fit's Bragg mask (both twin domains), as excluded from the fit
-        from rmc_discord.pairs.selection import bragg_mask, coset_operators
+        from lls_discord.pairs.selection import bragg_mask, coset_operators
 
         U, L = np.meshgrid(u, l, indexing="ij")
         hp = np.stack([U.ravel(), U.ravel(), L.ravel()], 1)  # (h,h,l), perp = 0

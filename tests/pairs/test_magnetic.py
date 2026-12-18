@@ -1,11 +1,11 @@
 import numpy as np
 import pytest
 
-from rmc_discord.crystal.tables import MAGNETIC_LENGTH, magnetic_form_factor
-from rmc_discord.pairs import Structure
-from rmc_discord.pairs.correlations import covariance_from_configurations
-from rmc_discord.pairs.design import magnetic_amplitude, magnetic_design_matrix
-from rmc_discord.pairs.symmetry import coefficient_slots, tensor_orbits
+from lls_discord.crystal.tables import MAGNETIC_LENGTH, magnetic_form_factor
+from lls_discord.pairs import Structure
+from lls_discord.pairs.correlations import covariance_from_configurations
+from lls_discord.pairs.design import magnetic_amplitude, magnetic_design_matrix
+from lls_discord.pairs.symmetry import coefficient_slots, tensor_orbits
 
 from test_size_effect import supercell_pairs
 

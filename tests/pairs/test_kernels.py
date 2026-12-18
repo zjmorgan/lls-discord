@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from rmc_discord.pairs import design
-from rmc_discord.pairs.workflow import ModelSpec, PairModel
+from lls_discord.pairs import design
+from lls_discord.pairs.workflow import ModelSpec, PairModel
 
 from test_fast import SPECS
 

@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from rmc_discord.pairs.rules import (
+from lls_discord.pairs.rules import (
     find_clusters,
     find_contacts,
     forbidden_contacts,
@@ -58,8 +58,8 @@ def test_co_occupied_unit():
     """A partially occupied rigid group (one C with three O at 1.3 A, all
     at occupancy 0.7) is one co-occupied unit, not alternatives."""
 
-    from rmc_discord.pairs import Structure
-    from rmc_discord.pairs.correlations import cluster_covariance
+    from lls_discord.pairs import Structure
+    from lls_discord.pairs.correlations import cluster_covariance
 
     a = 6.0
     r = 1.3 / a

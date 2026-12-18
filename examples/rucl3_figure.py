@@ -25,13 +25,13 @@ import numpy as np
 
 import figstyle
 
-from rmc_discord.data import volume as vol
-from rmc_discord.pairs import Structure
-from rmc_discord.pairs.constraints import parameterize
-from rmc_discord.pairs.sampling import from_volume
-from rmc_discord.pairs.stacking import layer, layer_operators, stacking_design, stacking_orbits
-from rmc_discord.pairs.twins import operator_weights
-from rmc_discord.pairs.workflow import Block, ModelSpec, PairModel
+from lls_discord.data import volume as vol
+from lls_discord.pairs import Structure
+from lls_discord.pairs.constraints import parameterize
+from lls_discord.pairs.sampling import from_volume
+from lls_discord.pairs.stacking import layer, layer_operators, stacking_design, stacking_orbits
+from lls_discord.pairs.twins import operator_weights
+from lls_discord.pairs.workflow import Block, ModelSpec, PairModel
 
 ROOT = Path.home() / "git/discordant-parsimony/local_data/Rh0p1Ru0p9Cl3"
 CIF = ROOT / "RuCl3.cif"
@@ -67,7 +67,7 @@ def strong_mask(h, structure, twins, fraction, radius, tukey=None, y=None):
     outside the Tukey fences [Q1 - tukey IQR, Q3 + tukey IQR] of each peak's sphere are removed.
     """
 
-    from rmc_discord.pairs.bragg import structure_factor
+    from lls_discord.pairs.bragg import structure_factor
 
     h = np.asarray(h, float).reshape(-1, 3)
     out = np.zeros(len(h), bool)
@@ -248,7 +248,7 @@ def plane_cuts(v, structure, model, result, rings=None, ring_half=0.015):
         il = np.flatnonzero(np.abs(c[1] - l0) <= half + 1e-6) if half else [int(np.argmin(np.abs(c[1] - l0)))]
         cuts[name] = [np.stack([K.ravel(), np.full(K.size, c[1][i]), H.ravel()], 1) for i in il]
         obs[name], shape[name] = np.nanmean([v.signal[:, i, :] for i in il], 0), K.shape
-    from rmc_discord.pairs.selection import bragg_mask
+    from lls_discord.pairs.selection import bragg_mask
 
     for name, ws in cuts.items():
         calc, bkg, hole, ring = 0.0, 0.0, False, False

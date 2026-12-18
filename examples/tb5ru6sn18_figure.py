@@ -32,15 +32,15 @@ import numpy as np
 
 import figstyle
 
-from rmc_discord.pairs.constraints import homometric_groups, sum_rule_rows, tie_rows
-from rmc_discord.pairs.correlations import fixed_cluster_orbits
-from rmc_discord.pairs.design import design_matrix
-from rmc_discord.pairs.io import reduce_volume
-from rmc_discord.pairs.participation import participation_scan
-from rmc_discord.pairs.realspace import delta_pdf_slab
-from rmc_discord.pairs.refine import background_basis
-from rmc_discord.pairs.selection import bragg_mask, canonical
-from rmc_discord.pairs.symmetry import orbit_pair_terms, pair_orbits
+from lls_discord.pairs.constraints import homometric_groups, sum_rule_rows, tie_rows
+from lls_discord.pairs.correlations import fixed_cluster_orbits
+from lls_discord.pairs.design import design_matrix
+from lls_discord.pairs.io import reduce_volume
+from lls_discord.pairs.participation import participation_scan
+from lls_discord.pairs.realspace import delta_pdf_slab
+from lls_discord.pairs.refine import background_basis
+from lls_discord.pairs.selection import bragg_mask, canonical
+from lls_discord.pairs.symmetry import orbit_pair_terms, pair_orbits
 
 from tb5ru6sn18_ice import active, clusters, root, structure
 

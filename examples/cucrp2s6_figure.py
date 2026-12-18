@@ -29,11 +29,11 @@ import numpy as np
 
 import figstyle
 
-from rmc_discord.crystal.structure import Crystal
-from rmc_discord.data import volume as vol
-from rmc_discord.pairs import Structure
-from rmc_discord.pairs.sampling import from_volume
-from rmc_discord.pairs.workflow import ModelSpec, PairModel
+from lls_discord.crystal.structure import Crystal
+from lls_discord.data import volume as vol
+from lls_discord.pairs import Structure
+from lls_discord.pairs.sampling import from_volume
+from lls_discord.pairs.workflow import ModelSpec, PairModel
 
 ROOT = Path.home() / "git/discordant-parsimony/local_data/CuCrP2S6_230K"
 OUT = Path("results")
@@ -84,7 +84,7 @@ def setup():
 def punched(volume, structure):
     """The fit's Bragg mask on the volume grid (same Q range and Tukey fences as from_volume)."""
 
-    from rmc_discord.pairs.selection import bragg_mask
+    from lls_discord.pairs.selection import bragg_mask
 
     valid = np.isfinite(volume.signal) & np.isfinite(volume.variance) & (volume.variance > 0)
     index = np.argwhere(valid)
@@ -120,7 +120,7 @@ def fit(r_values, size=False, likelihood=LIKELIHOOD, breathing=0.0, neighbours=0
 
     pen = None
     if smooth:  # isotropic smoothness under the Bragg holes: the model passes smoothly beneath them
-        from rmc_discord.pairs.selection import canonical, laue_operators
+        from lls_discord.pairs.selection import canonical, laue_operators
 
         hm = np.unique(canonical(v.hkl(np.argwhere(bragg)), structure, operators=laue_operators(structure)), axis=0)
         sigma = np.median(obs.sigma[~obs.held]) / (smooth * SMOOTH_LENGTH**2)
@@ -188,7 +188,7 @@ def fit(r_values, size=False, likelihood=LIKELIHOOD, breathing=0.0, neighbours=0
             save[f"{key}_r"], save[f"{key}_v"] = np.asarray(tab.r), np.asarray(tab.value)
             save[f"{key}_e"], save[f"{key}_lab"] = np.asarray(tab.error), np.array(tab.labels)
             save[f"{key}_sites"] = np.asarray(tab.sites)
-        from rmc_discord.pairs.symmetry import coefficient_slots
+        from lls_discord.pairs.symmetry import coefficient_slots
 
         for block, start in zip(model.blocks, result.offsets):  # full Cartesian vectors of the vector channels
             if block.kind != "vector" or not block.report or block.groups is not None:

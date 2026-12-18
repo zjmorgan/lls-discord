@@ -13,7 +13,7 @@ os.environ.setdefault("QT_API", "pyside6")
 
 # -- Project information -------------------------------------------------
 
-project = "rmc-discord"
+project = "lls-discord"
 copyright = "Zachary Morgan"
 author = "Zachary Morgan"
 
@@ -49,7 +49,7 @@ intersphinx_mapping = {
 # -- Options for HTML output ---------------------------------------------
 
 html_theme = "pydata_sphinx_theme"
-html_title = "rmc-discord"
+html_title = "lls-discord"
 html_permalinks_icon = "#"
 html_show_sourcelink = False
 html_copy_source = True
@@ -64,7 +64,7 @@ html_theme_options = {
     "icon_links": [
         {
             "name": "GitHub",
-            "url": "https://github.com/zjmorgan/rmc-discord",
+            "url": "https://github.com/zjmorgan/lls-discord",
             "icon": "fab fa-github-square",
             "type": "fontawesome",
         },
@@ -86,7 +86,7 @@ html_theme_options = {
 
 
 def linkcode_resolve(domain, info):
-    baseurl = "https://github.com/zjmorgan/rmc-discord/blob/master/src/{}.py"
+    baseurl = "https://github.com/zjmorgan/lls-discord/blob/main/src/{}.py"
     if domain != "py" or not info["module"]:
         return None
     filename = info["module"].replace(".", "/")

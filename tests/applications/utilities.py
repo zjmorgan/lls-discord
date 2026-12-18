@@ -145,8 +145,8 @@ def run_qt_scenario(scenario):
 
     rwi.QVTKRenderWindowInteractor.paintGL = lambda self: None
 
-    from rmc_discord.gui import theme
-    from rmc_discord.gui.app import MainWindow
+    from lls_discord.gui import theme
+    from lls_discord.gui.app import MainWindow
 
     theme.set_theme("default", app)
     window = MainWindow()

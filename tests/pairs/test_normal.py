@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from rmc_discord.pairs.constraints import parameterize
-from rmc_discord.pairs.normal import NormalEquations, accumulate, held_out_chi2, refine_normal
-from rmc_discord.pairs.refine import background_basis, refine
+from lls_discord.pairs.constraints import parameterize
+from lls_discord.pairs.normal import NormalEquations, accumulate, held_out_chi2, refine_normal
+from lls_discord.pairs.refine import background_basis, refine
 
 from test_refine import problem
 

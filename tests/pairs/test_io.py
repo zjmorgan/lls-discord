@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from rmc_discord.pairs.io import load_mdhisto, reduce_volume
+from lls_discord.pairs.io import load_mdhisto, reduce_volume
 
 h5py = pytest.importorskip("h5py")
 
@@ -68,7 +68,7 @@ def test_reduction_without_background(tmp_path):
 
 
 def test_lattice_and_with_cell(tmp_path, tetragonal):
-    from rmc_discord.pairs.io import load_lattice
+    from lls_discord.pairs.io import load_lattice
 
     path = tmp_path / "lattice.nxs"
     with h5py.File(path, "w") as f:

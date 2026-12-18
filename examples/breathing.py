@@ -26,9 +26,9 @@ with :math:`\mathbf{d}` the vector from the active site to the unit centre.
 
 import numpy as np
 
-from rmc_discord.pairs.constraints import parameterize
-from rmc_discord.pairs.symmetry import pair_orbits
-from rmc_discord.pairs.workflow import Block
+from lls_discord.pairs.constraints import parameterize
+from lls_discord.pairs.symmetry import pair_orbits
+from lls_discord.pairs.workflow import Block
 
 
 def units_of(structure, sites, centre, arms, bond):

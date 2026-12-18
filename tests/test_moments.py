@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from rmc_discord.crystal.moments import magnetic_ions, parse_ion, shell, spin_states
+from lls_discord.crystal.moments import magnetic_ions, parse_ion, shell, spin_states
 
 
 @pytest.mark.parametrize(

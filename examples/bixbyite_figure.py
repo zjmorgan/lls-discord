@@ -24,11 +24,11 @@ import numpy as np
 
 import figstyle
 
-from rmc_discord.crystal.structure import Crystal
-from rmc_discord.data import volume as vol
-from rmc_discord.pairs import Structure
-from rmc_discord.pairs.sampling import from_volume
-from rmc_discord.pairs.workflow import ModelSpec, PairModel
+from lls_discord.crystal.structure import Crystal
+from lls_discord.data import volume as vol
+from lls_discord.pairs import Structure
+from lls_discord.pairs.sampling import from_volume
+from lls_discord.pairs.workflow import ModelSpec, PairModel
 
 ROOT = Path.home() / "git/discordant-parsimony/local_data/bixbyite"
 OUT = Path("results")
@@ -58,7 +58,7 @@ def setup():
 def punched(volume, structure, reference):
     """The fit's Bragg mask on the volume grid (same Q range and Tukey fences as from_volume)."""
 
-    from rmc_discord.pairs.selection import bragg_mask
+    from lls_discord.pairs.selection import bragg_mask
 
     valid = np.isfinite(volume.signal) & np.isfinite(volume.variance) & (volume.variance > 0)
     index = np.argwhere(valid)

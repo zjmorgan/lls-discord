@@ -1,9 +1,10 @@
-rmc-discord documentation
+lls-discord documentation
 =========================
 
 *discord* (noun): a lack of harmony or agreement.
 
-rmc-discord refines pair correlations in single crystals directly against
+lls-discord (*l*\ inear *l*\ east-*s*\ quares refinement of *di*\ ffuse
+*sc*\ attering and *cor*\ related *d*\ isorder) refines pair correlations in single crystals directly against
 their diffuse scattering. The diffuse intensity is linear in the
 symmetry-reduced pair correlations, so they are fit by constrained least
 squares against the measured bins, with no supercell and no Monte Carlo.
@@ -20,8 +21,8 @@ It provides:
   scattering
 - Step-by-step tutorials on real data
 
-The earlier reverse Monte Carlo engine is kept in the package
-(``rmc_discord.engine``) but is no longer used by the GUI.
+lls-discord succeeds `rmc-discord <https://github.com/zjmorgan/rmc-discord>`_,
+which refines the same kinds of disorder by reverse Monte Carlo.
 
 Core libraries and technologies:
 
@@ -37,7 +38,7 @@ Core libraries and technologies:
 Citation
 --------
 
-If you use rmc-discord in your work, please cite:
+If you use lls-discord in your work, please cite its predecessor:
 
 Z. J. Morgan, H. D. Zhou, B. C. Chakoumakos, and F. Ye, "*rmc-discord*:
 reverse Monte Carlo refinement of diffuse scattering and correlated
@@ -62,6 +63,6 @@ disorder from single crystals," *J. Appl. Cryst.* **54**\ (6), 1867-1885
    :caption: Contents:
 
    source/installation
-   source/rmc_discord.tutorials
+   source/tutorials
    source/background
    source/modules

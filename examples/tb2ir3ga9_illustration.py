@@ -17,8 +17,8 @@ import numpy as np
 
 import figstyle
 from crcl3_illustration import frame as _frame, save_bare
-from rmc_discord.crystal.structure import Crystal
-from rmc_discord.pairs import Structure
+from lls_discord.crystal.structure import Crystal
+from lls_discord.pairs import Structure
 
 ROOT = Path.home() / "git/discordant-parsimony/local_data/Tb2Ir3Ga9"
 OUT = Path("results")

@@ -1,7 +1,7 @@
 import numpy as np
 
-from rmc_discord.pairs import PairTerms
-from rmc_discord.pairs.realspace import delta_pdf_slab
+from lls_discord.pairs import PairTerms
+from lls_discord.pairs.realspace import delta_pdf_slab
 
 
 def test_slab_average_of_anisotropic_gaussians(tetragonal):

@@ -18,14 +18,14 @@ from pathlib import Path
 
 import numpy as np
 
-from rmc_discord.pairs import (
+from lls_discord.pairs import (
     Structure,
     evaluate,
     pair_terms_from_covariance,
 )
-from rmc_discord.pairs.correlations import covariance_from_configurations
-from rmc_discord.pairs.io import data_root, reduce_volume
-from rmc_discord.pairs.rules import find_clusters, forbidden_contacts
+from lls_discord.pairs.correlations import covariance_from_configurations
+from lls_discord.pairs.io import data_root, reduce_volume
+from lls_discord.pairs.rules import find_clusters, forbidden_contacts
 
 L = 8  # cells per axis of the pseudospin lattice
 REPEATS = 4  # random g sequences per axis assignment

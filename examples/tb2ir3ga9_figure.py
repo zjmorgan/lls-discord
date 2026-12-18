@@ -25,12 +25,12 @@ import numpy as np
 
 import figstyle
 
-from rmc_discord.crystal.structure import Crystal
-from rmc_discord.data import volume as vol
-from rmc_discord.pairs import Structure
-from rmc_discord.pairs.sampling import from_volume
-from rmc_discord.pairs.twins import parse_operator
-from rmc_discord.pairs.workflow import ModelSpec, PairModel
+from lls_discord.crystal.structure import Crystal
+from lls_discord.data import volume as vol
+from lls_discord.pairs import Structure
+from lls_discord.pairs.sampling import from_volume
+from lls_discord.pairs.twins import parse_operator
+from lls_discord.pairs.workflow import ModelSpec, PairModel
 
 ROOT = Path.home() / "git/discordant-parsimony/local_data/Tb2Ir3Ga9"
 OUT = Path("results")
@@ -72,7 +72,7 @@ def punched(volume, structure, reference, twins):
     (lattice contraction, extinction and Debye-Waller changes between the temperatures).
     """
 
-    from rmc_discord.pairs.selection import bragg_mask
+    from lls_discord.pairs.selection import bragg_mask
 
     valid = np.isfinite(volume.signal) & np.isfinite(volume.variance) & (volume.variance > 0)
     index = np.argwhere(valid)
@@ -92,7 +92,7 @@ def punched(volume, structure, reference, twins):
 def pair_tensors(model, result):
     """Cartesian spin tensors <S_i S_j^T> (and their esds) of every pair of the tensor channel, with their vectors (A)."""
 
-    from rmc_discord.pairs.symmetry import coefficient_slots
+    from lls_discord.pairs.symmetry import coefficient_slots
 
     for block, start in zip(model.blocks, result.offsets):
         if block.name == "spin" and block.kind == "tensor":
@@ -121,7 +121,7 @@ def fit(r_values, magnetic="tensor", free_self=True, smooth=(SMOOTH,)):
     diff.signal[mask], diff.variance[mask] = np.nan, np.nan  # the punch, applied before sampling
     print(f"{mask.sum()} bins punched by the reference and difference fences", flush=True)
     # independent punched bins for the smoothness rows: the model passes smoothly under the holes
-    from rmc_discord.pairs.selection import canonical, laue_operators
+    from lls_discord.pairs.selection import canonical, laue_operators
 
     hm = np.unique(canonical(diff.hkl(np.argwhere(mask)), structure, operators=laue_operators(structure)), axis=0)
     print(f"{len(hm)} independent punched bins for the smoothness rows", flush=True)

@@ -17,7 +17,7 @@ correlations* of these deviations, averaged over the sample.
    Magnetic, occupational, and displacive disorder and their diffuse
    scattering.
 
-rmc-discord refines these correlations directly. No configuration of atoms
+lls-discord refines these correlations directly. No configuration of atoms
 or spins is built: the ensemble-averaged diffuse intensity is a linear
 function of the pair correlations, so they are fitted to the measured
 intensities by constrained linear least squares in a single step, each

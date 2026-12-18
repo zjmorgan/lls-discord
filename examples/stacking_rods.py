@@ -5,7 +5,7 @@ Extracts the rod profiles (integrated over the in-plane cross-section,
 annulus background), scans the largest layer separation Delta_max by
 held-out chi^2, and reports the refined layer-pair coefficients
 a_Delta(D) = P_Delta(D) - P_inf(D) with the registry probability
-P_Delta(0). See :mod:`rmc_discord.pairs.stacking`.
+P_Delta(0). See :mod:`lls_discord.pairs.stacking`.
 
 One axis of the volume must be l and the other two in-plane (e.g.
 hexagonal (h,h,l) reduced with projections [1,1,0], [0,0,1], [-1,1,0]).
@@ -31,10 +31,10 @@ from pathlib import Path
 
 import numpy as np
 
-from rmc_discord.crystal.structure import Crystal
-from rmc_discord.data import volume as vol
-from rmc_discord.pairs import Structure
-from rmc_discord.pairs.stacking import (bragg_l_mask, extract_rods, layer, scan_stacking, stacking_design,
+from lls_discord.crystal.structure import Crystal
+from lls_discord.data import volume as vol
+from lls_discord.pairs import Structure
+from lls_discord.pairs.stacking import (bragg_l_mask, extract_rods, layer, scan_stacking, stacking_design,
                                         sum_rule_scale)
 
 

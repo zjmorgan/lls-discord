@@ -3,8 +3,8 @@ import itertools
 import numpy as np
 import pytest
 
-from rmc_discord.pairs import Structure
-from rmc_discord.pairs.selection import (
+from lls_discord.pairs import Structure
+from lls_discord.pairs.selection import (
     asymmetric_unit,
     bragg_mask,
     canonical,
@@ -106,7 +106,7 @@ def test_canonical_is_shared_by_equivalents(fcc):
 def p_6():
     """Space group P-6 (Laue class 6/m) in the hexagonal setting."""
 
-    from rmc_discord.pairs.structure import parse_symop
+    from lls_discord.pairs.structure import parse_symop
 
     ops = [
         "x, y, z",
@@ -122,7 +122,7 @@ def p_6():
 
 
 def test_extra_operators_close_the_laue_group(p_6):
-    from rmc_discord.pairs.selection import coset_operators
+    from lls_discord.pairs.selection import coset_operators
 
     assert len(laue_operators(p_6)) == 12  # 6/m
     assert len(laue_operators(p_6, ["y, x, z"])) == 24  # 6/mmm
@@ -131,7 +131,7 @@ def test_extra_operators_close_the_laue_group(p_6):
 
 
 def test_fundamental_domain_counts_orbits(p_6):
-    from rmc_discord.pairs.selection import in_fundamental_domain
+    from lls_discord.pairs.selection import in_fundamental_domain
 
     g = np.arange(-3, 4)
     h = np.stack(np.meshgrid(g, g, g, indexing="ij"), -1).reshape(-1, 3)
@@ -153,11 +153,11 @@ def test_twin_averaged_design_matrix(p_6):
     """Averaging over coset representatives makes the model invariant
     under the extra operator."""
 
-    from rmc_discord.pairs import Structure
-    from rmc_discord.pairs.design import design_matrix
-    from rmc_discord.pairs.selection import coset_operators
-    from rmc_discord.pairs.structure import parse_symop
-    from rmc_discord.pairs.symmetry import pair_orbits
+    from lls_discord.pairs import Structure
+    from lls_discord.pairs.design import design_matrix
+    from lls_discord.pairs.selection import coset_operators
+    from lls_discord.pairs.structure import parse_symop
+    from lls_discord.pairs.symmetry import pair_orbits
 
     ops = [W for W, _ in p_6.operators]
     site = {
@@ -184,7 +184,7 @@ def test_twin_averaged_design_matrix(p_6):
 
 
 def test_powder_ring_mask_finds_rings():
-    from rmc_discord.pairs.selection import powder_ring_mask
+    from lls_discord.pairs.selection import powder_ring_mask
 
     rng = np.random.default_rng(0)
     Q = rng.random(200000) * 10

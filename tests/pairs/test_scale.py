@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from rmc_discord.pairs.workflow import ModelSpec, PairModel
+from lls_discord.pairs.workflow import ModelSpec, PairModel
 
 from test_workflow import synthetic
 

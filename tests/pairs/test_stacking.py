@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from rmc_discord.pairs import Structure
-from rmc_discord.pairs.stacking import (bragg_l_mask, extract_rods, fit_stacking, layer, layer_operators, rod_intensity,
+from lls_discord.pairs import Structure
+from lls_discord.pairs.stacking import (bragg_l_mask, extract_rods, fit_stacking, layer, layer_operators, rod_intensity,
                                         scan_stacking, stacking_design, stacking_orbits)
 
 C2M = [np.diag(d) for d in ([1, 1, 1], [-1, 1, -1], [-1, -1, -1], [1, -1, 1])]
@@ -49,7 +49,7 @@ def chain_correlations(lay, alpha=0.15, gamma=0.1, rho=0.6, tol=1e-12):
         p = q
         out.append(p.sum(0))
     P = np.array(out)
-    from rmc_discord.pairs.stacking import _canonical
+    from lls_discord.pairs.stacking import _canonical
 
     key = lambda D: tuple(np.round(_canonical(D, lay.centring), 6))
     cls = {key(np.array([i, j]) / 3): (i, j) for i in range(3) for j in range(3)}
@@ -100,7 +100,7 @@ def test_design_reproduces_the_rod_intensity(c2m):
 
 
 def test_markov_stacking_recovered(c2m):
-    from rmc_discord.pairs.stacking import Rods
+    from lls_discord.pairs.stacking import Rods
 
     lay = layer(c2m)
     P = chain_correlations(lay)
@@ -125,7 +125,7 @@ def test_markov_stacking_recovered(c2m):
 
 
 def test_free_long_range_needs_the_scale(c2m):
-    from rmc_discord.pairs.stacking import Rods
+    from lls_discord.pairs.stacking import Rods
 
     lay = layer(c2m)
     h = rods_of(lay, q_max=3.0, width=0.05)
@@ -138,7 +138,7 @@ def test_free_long_range_needs_the_scale(c2m):
 
 
 def test_extract_rods_from_a_volume(c2m):
-    from rmc_discord.data.volume import Volume
+    from lls_discord.data.volume import Volume
 
     lay = layer(c2m)
     n = (81, 81, 41)
@@ -162,7 +162,7 @@ def test_extract_rods_from_a_volume(c2m):
 
 
 def test_sum_rule_scale(c2m):
-    from rmc_discord.pairs.stacking import Rods, sum_rule_scale
+    from lls_discord.pairs.stacking import Rods, sum_rule_scale
 
     lay = layer(c2m)
     P = chain_correlations(lay, 0.3, 0.2, 0.3)
@@ -181,7 +181,7 @@ def test_sum_rule_scale(c2m):
 def test_rigid_layer_block_in_a_pair_model(r3):
     # the stacking channel built by the spec: columns of the rods, a table of layer-pair vectors,
     # and a refinement that recovers coefficients from its own model
-    from rmc_discord.pairs.workflow import ModelSpec, PairModel
+    from lls_discord.pairs.workflow import ModelSpec, PairModel
 
     spec = ModelSpec(active=[], r_max=1.0, stacking=dict(n_layers=3, z0=0.0, delta_max=2, xi=30.0))
     model = PairModel(r3, spec)
@@ -196,7 +196,7 @@ def test_rigid_layer_block_in_a_pair_model(r3):
     assert A.shape == (400, block.n) and np.any(A != 0)
     c = rng.normal(0, 0.02, block.n)
 
-    from rmc_discord.pairs.sampling import Observations
+    from lls_discord.pairs.sampling import Observations
 
     y = A @ c
     sigma = np.full(len(y), 1e-3 * np.abs(y).mean() + 1e-12)
@@ -212,8 +212,8 @@ def test_rigid_layer_block_in_a_pair_model(r3):
 
 
 def test_strong_bragg_mask(r3):
-    from rmc_discord.pairs.bragg import structure_factor
-    from rmc_discord.pairs.sampling import strong_bragg_mask
+    from lls_discord.pairs.bragg import structure_factor
+    from lls_discord.pairs.sampling import strong_bragg_mask
 
     G = np.array([[h, k, l] for h in range(-2, 3) for k in range(-2, 3) for l in range(-6, 7)], float)
     F2 = np.abs(structure_factor(G, r3)) ** 2
@@ -226,9 +226,9 @@ def test_strong_bragg_mask(r3):
 
 
 def test_forward_includes_the_stacking_block(r3):
-    from rmc_discord.pairs.fast import forward
-    from rmc_discord.pairs.sampling import Observations
-    from rmc_discord.pairs.workflow import ModelSpec, PairModel
+    from lls_discord.pairs.fast import forward
+    from lls_discord.pairs.sampling import Observations
+    from lls_discord.pairs.workflow import ModelSpec, PairModel
 
     model = PairModel(r3, ModelSpec(active=[], r_max=1.0, stacking=dict(n_layers=3, z0=0.0, delta_max=1, xi=30.0)))
     rng = np.random.default_rng(2)

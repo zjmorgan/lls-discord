@@ -1,13 +1,13 @@
 import numpy as np
 
-from rmc_discord.pairs import (
+from lls_discord.pairs import (
     Structure,
     evaluate,
     pair_terms_from_covariance,
 )
-from rmc_discord.pairs.correlations import covariance_from_configurations
-from rmc_discord.pairs.design import size_effect_design_matrix
-from rmc_discord.pairs.symmetry import (
+from lls_discord.pairs.correlations import covariance_from_configurations
+from lls_discord.pairs.design import size_effect_design_matrix
+from lls_discord.pairs.symmetry import (
     PairOrbits,
     vector_orbits,
     vector_slots,

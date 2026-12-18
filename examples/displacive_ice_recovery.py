@@ -32,12 +32,12 @@ from pathlib import Path
 
 import numpy as np
 
-from rmc_discord.crystal.structure import Crystal
-from rmc_discord.data import volume
-from rmc_discord.pairs import Structure
-from rmc_discord.pairs.correlations import covariance_from_configurations
-from rmc_discord.pairs.sampling import from_volume
-from rmc_discord.pairs.workflow import ModelSpec, PairModel
+from lls_discord.crystal.structure import Crystal
+from lls_discord.data import volume
+from lls_discord.pairs import Structure
+from lls_discord.pairs.correlations import covariance_from_configurations
+from lls_discord.pairs.sampling import from_volume
+from lls_discord.pairs.workflow import ModelSpec, PairModel
 
 root = Path(os.environ.get("DIFFUSE_DATA_ROOT", Path.home() / "git/discordant-parsimony/local_data"))
 root = root / "pyrochlore_synthetic"

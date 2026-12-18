@@ -17,8 +17,8 @@ import numpy as np
 
 import figstyle
 from crcl3_figure import ROOT
-from rmc_discord.crystal.structure import Crystal
-from rmc_discord.pairs import Structure
+from lls_discord.crystal.structure import Crystal
+from lls_discord.pairs import Structure
 
 OUT = Path("results")
 PAPER = "45x18c36_f61_tk1.5_ref100_b0.3_q0.35_s0.01z"

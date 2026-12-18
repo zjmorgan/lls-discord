@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from rmc_discord.data.volume import Volume
-from rmc_discord.pairs.fast import forward
-from rmc_discord.pairs.workflow import ModelSpec, PairModel
+from lls_discord.data.volume import Volume
+from lls_discord.pairs.fast import forward
+from lls_discord.pairs.workflow import ModelSpec, PairModel
 
 from test_workflow import synthetic
 
@@ -50,7 +50,7 @@ def test_volume_matches_design(tetragonal, name):
 
 
 def test_twin_fractions_weight_the_forward_model(tetragonal):
-    from rmc_discord.pairs.twins import domain_operators
+    from lls_discord.pairs.twins import domain_operators
 
     model, fit, obs = fitted(tetragonal, "structural", seed=2)
     model.operators = domain_operators([(np.eye(3), 0.8), ([[0, 1, 0], [1, 0, 0], [0, 0, -1]], 0.2)])

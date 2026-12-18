@@ -1,10 +1,10 @@
 import numpy as np
 import pytest
 
-from rmc_discord.pairs.correlations import independent_cluster_covariance
-from rmc_discord.pairs.rules import find_clusters
-from rmc_discord.pairs.design import design_matrix, evaluate
-from rmc_discord.pairs.symmetry import (
+from lls_discord.pairs.correlations import independent_cluster_covariance
+from lls_discord.pairs.rules import find_clusters
+from lls_discord.pairs.design import design_matrix, evaluate
+from lls_discord.pairs.symmetry import (
     orbit_average,
     orbit_pair_terms,
     pair_orbits,

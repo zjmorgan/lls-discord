@@ -1,4 +1,4 @@
-name: rmc-discord-docs
+name: lls-discord-docs
 channels:
   - conda-forge
 dependencies:

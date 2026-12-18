@@ -1,11 +1,11 @@
 [build-system]
-requires = ["setuptools>=77", "versioningit>=3", "Cython", "numpy"]
+requires = ["setuptools>=77", "versioningit>=3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "rmc-discord"
+name = "lls-discord"
 dynamic = ["version"]
-description = "Refinement of pair correlations against single-crystal diffuse scattering (occupational, displacive, magnetic)"
+description = "Linear least-squares refinement of diffuse scattering and correlated disorder: pair correlations refined directly against single-crystal diffuse scattering"
 readme = "README.md"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
@@ -14,65 +14,49 @@ requires-python = ">=3.11"
 classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Physics",
 ]
-# Mantid (crystallography and MD workspace I/O for rmc_discord) is installed
-# separately, e.g. from conda-forge or mantidproject.
+# Mantid (crystallography and MD workspace I/O) is installed separately,
+# e.g. from the mantid conda channel.
 dependencies = [
     "numpy",
     "scipy",
     "numba",
     "h5py",
     "pycifrw",
-    # legacy `disorder` package
-    "cython",
     "matplotlib",
     "pyvista>=0.34.2",
-    "pyqt5",
-    "ipython",
 ]
 
 [project.optional-dependencies]
 test = ["pytest"]
-# non-uniform FFT for recomputing displaced atoms (direct sums otherwise)
+# non-uniform FFT for fast recalculation (direct sums otherwise)
 fast = ["finufft"]
-gui = ["qtpy", "pyvistaqt", "qdarkstyle"]
+gui = ["qtpy", "pyvistaqt", "qdarkstyle", "qtawesome"]
 
 [project.urls]
-Homepage = "https://github.com/zjmorgan/rmc-discord"
-
-[project.scripts]
-rmc-discord = "disorder.application:run"
+Homepage = "https://github.com/zjmorgan/lls-discord"
+Documentation = "https://zjmorgan.github.io/lls-discord/"
 
 [project.gui-scripts]
-rmc-discord-gui = "rmc_discord.gui.app:gui"
+lls-discord = "lls_discord.gui.app:gui"
 
 [tool.setuptools]
 zip-safe = false
 
 [tool.setuptools.packages.find]
-where = ["src", "."]
-include = ["rmc_discord*", "disorder*"]
+where = ["src"]
+include = ["lls_discord*"]
 
 [tool.setuptools.package-data]
-rmc_discord = ["crystal/data/*.csv", "pairs/tables/*.csv"]
-disorder = [
-    "material/*.csv",
-    "graphical/*.ui",
-    "graphical/*.png",
-    "diffuse/*.pxd",
-    "diffuse/*.pyx",
-    "material/*.pxd",
-    "material/*.pyx",
-    "tests/diffuse/*.pyx",
-    "tests/data/*",
-]
+lls_discord = ["crystal/data/*.csv", "pairs/tables/*.csv", "gui/logo.png"]
 
 [tool.versioningit]
 default-version = "0.0.0+unknown"
 
 [tool.versioningit.vcs]
 method = "git"
-default-tag = "0.0.4"
+default-tag = "0.1.0"
 
 [tool.versioningit.format]
 distance = "{base_version}.post{distance}+{vcs}{rev}"
@@ -80,7 +64,7 @@ dirty = "{base_version}+d{build_date:%Y%m%d}"
 distance-dirty = "{base_version}.post{distance}+{vcs}{rev}.d{build_date:%Y%m%d}"
 
 [tool.versioningit.write]
-file = "src/rmc_discord/_version.py"
+file = "src/lls_discord/_version.py"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

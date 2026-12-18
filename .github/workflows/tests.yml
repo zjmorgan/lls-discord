@@ -25,14 +25,14 @@ jobs:
         uses: conda-incubator/setup-miniconda@v3
         with:
           environment-file: .github/ci-environment.yml
-          activate-environment: rmc-discord-ci
+          activate-environment: lls-discord-ci
           miniforge-version: latest
           auto-activate-base: false
 
       - name: Install system libraries for Qt
         run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0
 
-      - name: Install rmc-discord
+      - name: Install lls-discord
         run: pip install --no-deps --no-build-isolation -e .
 
       - name: Run tests

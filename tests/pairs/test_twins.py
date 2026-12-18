@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from rmc_discord.pairs import Structure
-from rmc_discord.pairs.twins import (DomainOperators, domain_operators, format_operator, hkl_matrix, rotation,
+from lls_discord.pairs import Structure
+from lls_discord.pairs.twins import (DomainOperators, domain_operators, format_operator, hkl_matrix, rotation,
                                      symmetry_operators)
 
 
@@ -41,7 +41,7 @@ def test_obverse_reverse_symmetry_depends_on_fractions(r3):
 
 
 def test_domain_fractions_weight_the_design(carbonate_crystal):
-    from rmc_discord.pairs.workflow import ModelSpec, PairModel
+    from lls_discord.pairs.workflow import ModelSpec, PairModel
 
     model = PairModel(Structure.from_crystal(carbonate_crystal), ModelSpec(r_max=6.0, size_effect=True))
     h = np.random.default_rng(0).uniform(-3, 3, (100, 3))
@@ -54,8 +54,8 @@ def test_domain_fractions_weight_the_design(carbonate_crystal):
 
 
 def test_sampling_with_twins_and_a_subgroup(r3):
-    from rmc_discord.data.volume import Volume
-    from rmc_discord.pairs.sampling import from_volume
+    from lls_discord.data.volume import Volume
+    from lls_discord.pairs.sampling import from_volume
 
     n = 21
     edges = [np.linspace(-2.05, 2.05, n + 1)] * 2 + [np.linspace(-4.05, 4.05, n + 1)]

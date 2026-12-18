@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 import figstyle
-from rmc_discord.pairs.symmetry import pair_orbits
+from lls_discord.pairs.symmetry import pair_orbits
 
 from tb5ru6sn18_ice import active, structure
 

@@ -1,7 +1,7 @@
 Installation
 ============
 
-rmc-discord needs Python 3.11 or newer. A dedicated conda environment
+lls-discord needs Python 3.11 or newer. A dedicated conda environment
 from `conda-forge <https://conda-forge.org/>`_ is the easiest route, since
 reading reduced neutron data (MDHistoWorkspace NeXus files) needs
 `Mantid <https://www.mantidproject.org/>`_, which is installed with conda.
@@ -13,15 +13,15 @@ Create and activate an environment with Mantid:
 
 .. code-block:: bash
 
-   conda create -n rmc-discord -c mantid -c conda-forge python=3.11 mantid
-   conda activate rmc-discord
+   conda create -n lls-discord -c mantid -c conda-forge python=3.11 mantid
+   conda activate lls-discord
 
 Get the source and install it with the graphical interface:
 
 .. code-block:: bash
 
-   git clone https://github.com/zjmorgan/rmc-discord.git
-   cd rmc-discord
+   git clone https://github.com/zjmorgan/lls-discord.git
+   cd lls-discord
    pip install -e ".[gui]"
 
 The ``gui`` extra adds qtpy, pyvistaqt, QDarkStyle, and QtAwesome; the
@@ -35,15 +35,15 @@ Launch the graphical interface with
 
 .. code-block:: bash
 
-   rmc-discord-gui
+   lls-discord
 
-or ``python -m rmc_discord.gui``. The refinement kernels are compiled by
+or ``python -m lls_discord.gui``. The refinement kernels are compiled by
 Numba the first time they run and are parallel; the number of threads is
 set by ``NUMBA_NUM_THREADS``, e.g.
 
 .. code-block:: bash
 
-   NUMBA_NUM_THREADS=16 rmc-discord-gui
+   NUMBA_NUM_THREADS=16 lls-discord
 
 The interface follows the system's light or dark appearance; the plot theme
 menu in each view switches between the default, document, dark, and
@@ -52,7 +52,7 @@ ParaView looks.
 .. note::
 
    Under Windows Subsystem for Linux, Mesa renders OpenGL in software by
-   default, which makes large 3D views slow to rotate. rmc-discord then
+   default, which makes large 3D views slow to rotate. lls-discord then
    uses Mesa's ``d3d12`` driver, which renders on the Windows GPU
    (preferring an NVIDIA adapter). Set ``GALLIUM_DRIVER=llvmpipe`` to force
    software rendering.
@@ -86,7 +86,7 @@ Building this documentation
 .. code-block:: bash
 
    conda install -c conda-forge sphinx pydata-sphinx-theme numpydoc
-   sphinx-apidoc -o docs/source src/rmc_discord
+   sphinx-apidoc -o docs/source src/lls_discord
    sphinx-build -b html docs docs/_build/html
 
 The tutorial screenshots are made by driving the interface through each

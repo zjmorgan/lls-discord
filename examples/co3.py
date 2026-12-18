@@ -26,34 +26,34 @@ from pathlib import Path
 
 import numpy as np
 
-from rmc_discord.pairs import Structure
-from rmc_discord.pairs.constraints import (
+from lls_discord.pairs import Structure
+from lls_discord.pairs.constraints import (
     homometric_groups,
     parameterize,
     sum_rule_rows,
     tie_rows,
     unit_rows,
 )
-from rmc_discord.pairs.correlations import (
+from lls_discord.pairs.correlations import (
     fixed_cluster_orbits,
     realizability_bounds,
 )
-from rmc_discord.pairs.io import data_root, load_lattice, reduce_volume
-from rmc_discord.pairs.participation import participation_scan
-from rmc_discord.pairs.refine import radial_background_basis
-from rmc_discord.pairs.rules import find_clusters
-from rmc_discord.pairs.design import (
+from lls_discord.pairs.io import data_root, load_lattice, reduce_volume
+from lls_discord.pairs.participation import participation_scan
+from lls_discord.pairs.refine import radial_background_basis
+from lls_discord.pairs.rules import find_clusters
+from lls_discord.pairs.design import (
     design_matrix,
     displacement_design_matrix,
     size_effect_design_matrix,
 )
-from rmc_discord.pairs.selection import (
+from lls_discord.pairs.selection import (
     bragg_mask,
     coset_operators,
     in_fundamental_domain,
     powder_ring_mask,
 )
-from rmc_discord.pairs.symmetry import (
+from lls_discord.pairs.symmetry import (
     coefficient_slots,
     pair_orbits,
     rigid_unit_tensor_rows,

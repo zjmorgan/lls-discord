@@ -1,4 +1,4 @@
-name: rmc-discord-ci
+name: lls-discord-ci
 channels:
   - mantid
   - conda-forge
@@ -18,11 +18,7 @@ dependencies:
   - qdarkstyle
   - qtawesome
   - finufft
-  - ipython
-  - cython
   - setuptools>=77
   - versioningit>=3
   - pip
   - pytest
-  - c-compiler
-  - cxx-compiler

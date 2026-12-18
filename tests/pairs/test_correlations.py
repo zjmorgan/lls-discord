@@ -1,12 +1,12 @@
 import numpy as np
 import pytest
 
-from rmc_discord.pairs.correlations import (
+from lls_discord.pairs.correlations import (
     covariance_from_configurations,
     independent_cluster_covariance,
     translations,
 )
-from rmc_discord.pairs.rules import find_clusters
+from lls_discord.pairs.rules import find_clusters
 
 
 def naive_covariance(occupation, R):
@@ -69,8 +69,8 @@ def test_independent_clusters_match_sampling(tetragonal):
 
 
 def test_realizability_bounds_contain_any_configuration(tetragonal):
-    from rmc_discord.pairs.correlations import realizability_bounds
-    from rmc_discord.pairs.symmetry import orbit_average, pair_orbits
+    from lls_discord.pairs.correlations import realizability_bounds
+    from lls_discord.pairs.symmetry import orbit_average, pair_orbits
 
     sites = tetragonal.sites().select(["A1", "A2"])
     clusters = find_clusters(tetragonal, sites, 1.0)

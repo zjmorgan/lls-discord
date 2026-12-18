@@ -1,12 +1,12 @@
 import numpy as np
 
-from rmc_discord.pairs.correlations import (
+from lls_discord.pairs.correlations import (
     fixed_cluster_orbits,
     independent_cluster_covariance,
 )
-from rmc_discord.pairs.refine import background_basis, r_factors, refine
-from rmc_discord.pairs.rules import find_clusters
-from rmc_discord.pairs.symmetry import orbit_average, pair_orbits
+from lls_discord.pairs.refine import background_basis, r_factors, refine
+from lls_discord.pairs.rules import find_clusters
+from lls_discord.pairs.symmetry import orbit_average, pair_orbits
 
 
 def problem(rng, m=400, n=12):
@@ -88,7 +88,7 @@ def test_fixed_cluster_orbits_match_independent_model(tetragonal):
 
 
 def test_radial_background_basis():
-    from rmc_discord.pairs.refine import radial_background_basis
+    from lls_discord.pairs.refine import radial_background_basis
 
     knots = np.linspace(0, 10, 11)
     Q = np.random.default_rng(0).random(500) * 10

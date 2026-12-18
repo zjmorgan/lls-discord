@@ -16,8 +16,8 @@ intensities low.
 
 import numpy as np
 
-from rmc_discord.data.volume import Volume, save
-from rmc_discord.pairs.selection import laue_operators
+from lls_discord.data.volume import Volume, save
+from lls_discord.pairs.selection import laue_operators
 
 
 def laue_average(values, axes, structure):
@@ -30,7 +30,7 @@ def laue_average(values, axes, structure):
         Values on the grid of bin centers ``axes`` (h, k, l; NaN allowed).
     axes : list of ndarray
         Bin centers along h, k, l (uniform, rational steps).
-    structure : rmc_discord.pairs.Structure
+    structure : lls_discord.pairs.Structure
         Supplies the Laue group.
 
     Returns
@@ -76,7 +76,7 @@ def write_volume(path, I, axes, structure, n_configurations, rng, noise=0.03, ra
         Exact intensity at the bin centers (mean over configurations).
     axes : list of ndarray
         Bin centers along h, k, l.
-    structure : rmc_discord.pairs.Structure
+    structure : lls_discord.pairs.Structure
         Supplies the Laue group for the symmetrization.
     n_configurations : int
         Independent configurations averaged (speckle ~ 1 / sqrt(n)).

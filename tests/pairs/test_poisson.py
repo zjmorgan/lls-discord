@@ -3,11 +3,11 @@
 import numpy as np
 import pytest
 
-from rmc_discord.data.volume import Volume, poisson_counts
-from rmc_discord.pairs.constraints import stack_parameterizations
-from rmc_discord.pairs.normal import accumulate, accumulate_poisson, poisson_deviance
-from rmc_discord.pairs.sampling import Observations, from_volume, percentile_background
-from rmc_discord.pairs.workflow import ModelSpec, PairModel
+from lls_discord.data.volume import Volume, poisson_counts
+from lls_discord.pairs.constraints import stack_parameterizations
+from lls_discord.pairs.normal import accumulate, accumulate_poisson, poisson_deviance
+from lls_discord.pairs.sampling import Observations, from_volume, percentile_background
+from lls_discord.pairs.workflow import ModelSpec, PairModel
 
 
 def counts_data(model, rng, mean_counts, m=4000, scale=1.3, floor=0.5):
@@ -154,7 +154,7 @@ def test_percentile_background(tetragonal):
 
 
 def test_profile_background_maximizes_likelihood():
-    from rmc_discord.pairs.normal import profile_background
+    from lls_discord.pairs.normal import profile_background
 
     rng = np.random.default_rng(8)
     grid_ = np.linspace(1e-6, 5, 500001)

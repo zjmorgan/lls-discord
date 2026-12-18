@@ -36,8 +36,8 @@ import numpy as np
 
 from discord.material import Crystal as DTCrystal
 from discord.disorder import DisorderModel, ReplicaExchange, SiteGraph, scattering
-from rmc_discord.crystal.tables import magnetic_form_factor
-from rmc_discord.data.volume import Volume, save
+from lls_discord.crystal.tables import magnetic_form_factor
+from lls_discord.data.volume import Volume, save
 
 a = 10.1
 N = 16

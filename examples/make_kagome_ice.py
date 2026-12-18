@@ -35,9 +35,9 @@ import numpy as np
 
 from discord.material import Crystal as DTCrystal
 from discord.disorder import DisorderModel, ReplicaExchange, SiteGraph, scattering
-from rmc_discord.crystal.structure import Crystal
-from rmc_discord.crystal.tables import magnetic_form_factor
-from rmc_discord.pairs import Structure
+from lls_discord.crystal.structure import Crystal
+from lls_discord.crystal.tables import magnetic_form_factor
+from lls_discord.pairs import Structure
 from synthetic_utils import write_volume
 
 parser = argparse.ArgumentParser(description="Synthetic kagome-ice volume.")

@@ -50,9 +50,9 @@ import numpy as np
 from discord.material import Crystal as DTCrystal
 from discord.disorder import DisorderModel, ReplicaExchange, SiteGraph, correlations, scattering
 from discord.parameters.constants import kB
-from rmc_discord.crystal.structure import Crystal
-from rmc_discord.crystal.tables import scattering_length
-from rmc_discord.pairs import Structure
+from lls_discord.crystal.structure import Crystal
+from lls_discord.crystal.tables import scattering_length
+from lls_discord.pairs import Structure
 from synthetic_utils import write_volume
 
 parser = argparse.ArgumentParser(description="Synthetic square-lattice size-effect volume.")

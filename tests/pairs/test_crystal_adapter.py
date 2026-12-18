@@ -5,13 +5,13 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from rmc_discord.crystal.structure import Crystal
-from rmc_discord.pairs import Structure
-from rmc_discord.pairs.io import data_root
-from rmc_discord.pairs.design import design_matrix
-from rmc_discord.pairs.symmetry import pair_orbits
+from lls_discord.crystal.structure import Crystal
+from lls_discord.pairs import Structure
+from lls_discord.pairs.io import data_root
+from lls_discord.pairs.design import design_matrix
+from lls_discord.pairs.symmetry import pair_orbits
 
-LEGACY = Path(__file__).resolve().parents[2] / "disorder" / "tests" / "data"
+LEGACY = Path(__file__).resolve().parents[1] / "data"
 CIFS = [LEGACY / "Ba3Co2O6(CO3)0.6.cif", LEGACY / "Tb2Ir3Ga9.cif", LEGACY / "natrolite.cif",
         data_root() / "bixbyite_CORELLI" / "bixbyite.cif", data_root() / "Tb5Ru6Sn18_293K" / "Tb5Ru6Sn18.cif"]
 

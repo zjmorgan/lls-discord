@@ -1,6 +1,3 @@
-[run]
-plugins = Cython.Coverage
-
 [report]
 show_missing = true
 omit = *__init__.py,*test_*

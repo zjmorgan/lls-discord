@@ -49,12 +49,12 @@ from pathlib import Path
 
 import numpy as np
 
-from rmc_discord.analysis import write_shells
-from rmc_discord.crystal.structure import Crystal
-from rmc_discord.data import volume
-from rmc_discord.pairs import Structure
-from rmc_discord.pairs.sampling import from_volume, percentile_background
-from rmc_discord.pairs.workflow import ModelSpec, PairModel
+from lls_discord.analysis import write_shells
+from lls_discord.crystal.structure import Crystal
+from lls_discord.data import volume
+from lls_discord.pairs import Structure
+from lls_discord.pairs.sampling import from_volume, percentile_background
+from lls_discord.pairs.workflow import ModelSpec, PairModel
 
 ROOT = Path(os.environ.get("DIFFUSE_DATA_ROOT", Path.home() / "git/discordant-parsimony/local_data")) / "CuCrP2S6_230K"
 CLUSTER = 3.0  # Angstrom: groups the up and down Cu sites of an octahedron (2.74 A apart)

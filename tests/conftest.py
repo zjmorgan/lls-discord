@@ -8,14 +8,14 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from rmc_discord.crystal.cif import AsymmetricSite  # noqa: E402
-from rmc_discord.crystal.structure import Crystal  # noqa: E402
+from lls_discord.crystal.cif import AsymmetricSite  # noqa: E402
+from lls_discord.crystal.structure import Crystal  # noqa: E402
 
-LEGACY_DATA = ROOT / "disorder" / "tests" / "data"
+DATA = ROOT / "tests" / "data"
 
 # pair-correlation tests (ported from discordant-parsimony)
-from rmc_discord.pairs import Structure as PairStructure  # noqa: E402
-from rmc_discord.pairs.io import data_root as pairs_data_root  # noqa: E402
+from lls_discord.pairs import Structure as PairStructure  # noqa: E402
+from lls_discord.pairs.io import data_root as pairs_data_root  # noqa: E402
 
 FIXTURES = Path(__file__).resolve().parent / "pairs" / "fixtures"
 TB5RU6SN18 = pairs_data_root() / "Tb5Ru6Sn18_293K"

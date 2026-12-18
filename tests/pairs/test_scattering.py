@@ -1,17 +1,17 @@
 import numpy as np
 import pytest
 
-from rmc_discord.pairs import (
+from lls_discord.pairs import (
     PairTerms,
     evaluate,
     pair_terms_from_covariance,
     thermal_laue_terms,
 )
-from rmc_discord.pairs.correlations import (
+from lls_discord.pairs.correlations import (
     covariance_from_configurations,
     independent_cluster_covariance,
 )
-from rmc_discord.pairs.rules import find_clusters
+from lls_discord.pairs.rules import find_clusters
 
 
 def correlated_occupations(rng, m, L, n):
@@ -136,7 +136,7 @@ def test_bin_average_on_skewed_hexagonal_bins():
     analytic bin factor must equal numerical averaging over the bin in
     the volume coordinates u, with h = W u."""
 
-    from rmc_discord.pairs import Structure
+    from lls_discord.pairs import Structure
 
     site = {
         "label": "X1",
@@ -176,10 +176,10 @@ def test_design_matrix_cosets_use_the_measured_bin():
     """With a mirror operator, the averaged column must equal the
     numerical bin average of the twin-averaged point intensity."""
 
-    from rmc_discord.pairs import Structure
-    from rmc_discord.pairs.design import design_matrix
-    from rmc_discord.pairs.structure import parse_symop
-    from rmc_discord.pairs.symmetry import orbit_pair_terms, pair_orbits
+    from lls_discord.pairs import Structure
+    from lls_discord.pairs.design import design_matrix
+    from lls_discord.pairs.structure import parse_symop
+    from lls_discord.pairs.symmetry import orbit_pair_terms, pair_orbits
 
     ops = [
         "x, y, z",

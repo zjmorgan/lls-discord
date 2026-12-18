@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from conftest import LEGACY_DATA
-from rmc_discord.crystal import tables
-from rmc_discord.crystal.structure import Crystal
+from conftest import DATA
+from lls_discord.crystal import tables
+from lls_discord.crystal.structure import Crystal
 
 
 def test_phase_convention(toy_crystal):
@@ -27,14 +27,14 @@ def test_mixed_site_grouping(toy_crystal):
     [("Ba3Co2O6(CO3)0.6.cif", "6/m", 56, 56)],
 )
 def test_cif_expansion(name, laue, n_atoms, n_sites):
-    crystal = Crystal.from_cif(LEGACY_DATA / name)
+    crystal = Crystal.from_cif(DATA / name)
     assert crystal.laue == laue
     assert crystal.n_atoms == n_atoms
     assert len(crystal.sites) == n_sites
 
 
 def test_bixbyite(private_data):
-    crystal = Crystal.from_cif(private_data / "bixbyite_CORELLI" / "bixbyite.cif")
+    crystal = Crystal.from_cif(private_data / "bixbyite" / "bixbyite.cif")
     assert crystal.space_group.getNumber() == 206
     assert crystal.n_atoms == 112
     assert len(crystal.sites) == 80
@@ -50,7 +50,7 @@ def test_bixbyite(private_data):
 
 
 def test_hexagonal_adp_is_isotropic_in_cartesian():
-    crystal = Crystal.from_cif(LEGACY_DATA / "Ba3Co2O6(CO3)0.6.cif")
+    crystal = Crystal.from_cif(DATA / "Ba3Co2O6(CO3)0.6.cif")
     for site in crystal.sites:
         assert np.allclose(site.U, site.U[0, 0] * np.eye(3), atol=1e-12)
 

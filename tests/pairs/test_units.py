@@ -1,10 +1,10 @@
 import numpy as np
 import pytest
 
-from rmc_discord.pairs import Structure
-from rmc_discord.pairs.constraints import stack_parameterizations
-from rmc_discord.pairs.normal import parameter_transform
-from rmc_discord.pairs.workflow import ModelSpec, PairModel
+from lls_discord.pairs import Structure
+from lls_discord.pairs.constraints import stack_parameterizations
+from lls_discord.pairs.normal import parameter_transform
+from lls_discord.pairs.workflow import ModelSpec, PairModel
 
 from test_workflow import synthetic
 
@@ -57,8 +57,8 @@ def test_fit_with_factored_units(carbonate_crystal):
 
 
 def test_projected_tie_search_matches_sequential(carbonate_crystal):
-    from rmc_discord.pairs.normal import NormalEquations
-    from rmc_discord.pairs.workflow import _add_row
+    from lls_discord.pairs.normal import NormalEquations
+    from lls_discord.pairs.workflow import _add_row
 
     model = carbonate_model(carbonate_crystal, r_max=9.0)
     rng = np.random.default_rng(4)

@@ -13,10 +13,10 @@ rotation R_c, computed here independently of the operator convention.
 import numpy as np
 import pytest
 
-from rmc_discord.pairs import Structure
-from rmc_discord.pairs.design import design_matrix, magnetic_amplitude, magnetic_design_matrix
-from rmc_discord.pairs.symmetry import tensor_orbits
-from rmc_discord.pairs.twins import domain_operators
+from lls_discord.pairs import Structure
+from lls_discord.pairs.design import design_matrix, magnetic_amplitude, magnetic_design_matrix
+from lls_discord.pairs.symmetry import tensor_orbits
+from lls_discord.pairs.twins import domain_operators
 
 from test_size_effect import supercell_pairs
 
@@ -90,7 +90,7 @@ def test_twinned_design_equals_rotated_domains(twinned, channel):
 
 
 def test_axis_angle_twin_laws(twinned):
-    from rmc_discord.pairs.twins import axis_rotation, is_axis_angle, parse_operator, symmetry_operators
+    from lls_discord.pairs.twins import axis_rotation, is_axis_angle, parse_operator, symmetry_operators
 
     structure, laws = twinned
     R = parse_operator("60 [0,0,1]", structure)

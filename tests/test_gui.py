@@ -11,7 +11,7 @@ pytest.importorskip("pyvistaqt")
 pytest.importorskip("qdarkstyle")
 pytest.importorskip("qtawesome")
 
-from conftest import LEGACY_DATA  # noqa: E402
+from conftest import DATA  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -19,7 +19,7 @@ def window():
     from qtpy.QtWidgets import QApplication
 
     app = QApplication.instance() or QApplication([])
-    from rmc_discord.gui.app import MainWindow
+    from lls_discord.gui.app import MainWindow
 
     w = MainWindow()
     yield w
@@ -28,7 +28,7 @@ def window():
 
 
 def test_parse_mapping():
-    from rmc_discord.gui.models.structure import format_mapping, parse_mapping
+    from lls_discord.gui.models.structure import format_mapping, parse_mapping
 
     assert parse_mapping("C1: O7, O9; C2: O8", many=True) == {"C1": ["O7", "O9"], "C2": ["O8"]}
     assert parse_mapping("Fe3+: 5.92; Mn3+: 4.9", number=True) == {"Fe3+": 5.92, "Mn3+": 4.9}
@@ -39,7 +39,7 @@ def test_parse_mapping():
 
 
 def test_save_dialog_extension():
-    from rmc_discord.gui.views.base_view import with_extension
+    from lls_discord.gui.views.base_view import with_extension
 
     assert with_extension("/d/corr_20x20x50", "HDF5 files (*.h5)") == "/d/corr_20x20x50.h5"
     assert with_extension("/d/fit_0.1", "HDF5 files (*.h5 *.hdf5)") == "/d/fit_0.1.h5"
@@ -63,7 +63,7 @@ def test_structure_workflow(window):
     w = window
     sv = w.structure_view
     assert not w.workflow.item(2).flags() & Qt.ItemIsEnabled
-    w.structure.load_cif(str(LEGACY_DATA / "Ba3Co2O6(CO3)0.6.cif"))
+    w.structure.load_cif(str(DATA / "Ba3Co2O6(CO3)0.6.cif"))
     assert w.session.crystal is not None and w.session.structure is not None
     assert sv.axes_show() and sv.plotter.renderer.axes_widget is not None  # the lattice compass is shown
     a, c = w.session.crystal.cell[0], w.session.crystal.cell[2]
@@ -174,8 +174,8 @@ def test_magnetic_rows_from_charged_type_symbols():
     """CIF type symbols with charges (Ho3+) are magnetic; ions the CIF names without a moment (Ti4+) are not."""
     from types import SimpleNamespace
 
-    from rmc_discord.crystal.structure import Crystal
-    from rmc_discord.gui.models.structure import StructureModel
+    from lls_discord.crystal.structure import Crystal
+    from lls_discord.gui.models.structure import StructureModel
 
     cif = """data_x
 _cell_length_a 10.1
@@ -213,10 +213,10 @@ O1 O2- 0.3302 0.125 0.125 1 0.005
 
 
 def test_magnetic_positions_group_mixed_sites():
-    from rmc_discord.crystal.structure import Crystal
-    from rmc_discord.gui.models.structure import StructureModel
+    from lls_discord.crystal.structure import Crystal
+    from lls_discord.gui.models.structure import StructureModel
 
-    crystal = Crystal.from_cif(str(LEGACY_DATA / "Tb2Ir3Ga9.cif"))
+    crystal = Crystal.from_cif(str(DATA / "Tb2Ir3Ga9.cif"))
     label = crystal.asymmetric[0].label
     labels, mixtures, by_ion = StructureModel.magnetic_positions(crystal, {label: "Fe3+"}, {"Fe3+": 5.0})
     assert labels == [label] and by_ion == {"Fe3+": 5.0}
@@ -230,11 +230,11 @@ def test_magnetic_site_table(window):
     """Ions offered per site, spin-state moments, custom overrides, and the mappings handed to the model."""
     from types import SimpleNamespace
 
-    from rmc_discord.crystal.structure import Crystal
-    from rmc_discord.gui.models.structure import StructureModel
-    from rmc_discord.gui.views.structure import StructureView
+    from lls_discord.crystal.structure import Crystal
+    from lls_discord.gui.models.structure import StructureModel
+    from lls_discord.gui.views.structure import StructureView
 
-    crystal = Crystal.from_cif(str(LEGACY_DATA / "Tb2Ir3Ga9.cif"))
+    crystal = Crystal.from_cif(str(DATA / "Tb2Ir3Ga9.cif"))
     rows = StructureModel(SimpleNamespace(crystal=crystal)).magnetic_rows()
     by_label = {r["label"]: r for r in rows}
     tb = next(r for r in rows if r["label"].startswith("Tb"))
@@ -255,7 +255,7 @@ def test_magnetic_site_table(window):
 
 def test_data_slice_metric(window):
     """Slices of a hexagonal [h,h,0]/[-k,k,0] projection have aspect 1/sqrt(3)."""
-    from rmc_discord.data.volume import Volume
+    from lls_discord.data.volume import Volume
 
     w = window
     model = w.data.model
@@ -289,7 +289,7 @@ def test_data_slice_metric(window):
     wide = model.cut((0, 0, 0), (1, 1, 0), 0.5, step=0.5, t_range=(-1, 1))
     assert len(wide["t"]) == 4 and wide["n"].sum() > 4 * 3 and wide["chi2"] is not None
     assert model.cut((0, 0, 5), (1, 1, 0), 0.01) is None  # outside the volume
-    from rmc_discord.gui.views.data import _cut_label
+    from lls_discord.gui.views.data import _cut_label
 
     assert _cut_label((0, 0, 0), (1, 1, 0)) == "(h,h,0)" and _cut_label((1, 1, 0), (0, 0, 1)) == "(1,1,l)"
     assert _cut_label((0, 0, 2), (1, -1, 0)) == "(h,-h,2)"
@@ -309,8 +309,8 @@ def test_data_slice_metric(window):
 
 def synthetic_volume(model, rng):
     """A volume whose intensity is a known pair model plus a flat background."""
-    from rmc_discord.data.volume import Volume
-    from rmc_discord.pairs.constraints import stack_parameterizations
+    from lls_discord.data.volume import Volume
+    from lls_discord.pairs.constraints import stack_parameterizations
 
     n = 31
     edges = [np.linspace(-1.55, 1.55, n + 1), np.linspace(-1.55, 1.55, n + 1), np.linspace(-1.0, 1.0, 9)]
@@ -329,7 +329,7 @@ def synthetic_volume(model, rng):
 def test_refinement_workflow(window):
     from qtpy.QtCore import Qt
 
-    from rmc_discord.pairs.selection import laue_operators
+    from lls_discord.pairs.selection import laue_operators
 
     w = window
     model = w.session.model
@@ -341,7 +341,7 @@ def test_refinement_workflow(window):
     dv.merge_combo.setCurrentIndex(0)
     dv.held_line.setText("0.2")
     dv.f_sys_line.setText("0")  # the default 3% floor would swamp the 0.1% synthetic noise
-    from rmc_discord.gui.models.data import parse_planes
+    from lls_discord.gui.models.data import parse_planes
 
     assert parse_planes("l = 0 ± 0.15; [1,1,0] = 2 ± 0.1") == (((0.0, 0.0, 1.0), 0.0, 0.15), ((1.0, 1.0, 0.0), 2.0, 0.1))
     assert parse_planes("") == ()
@@ -534,7 +534,7 @@ def test_correlations_and_recalculation(window, tmp_path_factory):
     w.correlations.update_cut()
     assert cv.cut_plot.fig.axes and "pair vectors" in cv.cut_info.text()
     assert cv.cut_plot.fig.axes[0].get_xlabel() == "|s| along [0,0,z] (l.u.)"  # folded
-    from rmc_discord.gui.views.correlations import _direction_names
+    from lls_discord.gui.views.correlations import _direction_names
 
     assert _direction_names([1, 0, 0], [1, 1, 0], normal=[0, 0, 1]) == ["[x,0,0]", "[y,y,0]"]
     assert _direction_names([0, 1, 0], [0, 0, 1], normal=[1, 0, 0]) == ["[0,y,0]", "[0,0,z]"]
@@ -568,7 +568,7 @@ def test_correlations_and_recalculation(window, tmp_path_factory):
 
 
 def test_camera_rotations():
-    from rmc_discord.gui.models.base_model import BaseModel
+    from lls_discord.gui.models.base_model import BaseModel
 
     m = BaseModel.__new__(BaseModel)
     pos, fp, up = np.array([0.0, -10.0, 0.0]), np.zeros(3), np.array([0.0, 0.0, 1.0])
@@ -615,7 +615,7 @@ def test_console_and_stop(window):
 
 def test_theme_and_view_controls(window):
     import pyvista as pv
-    from rmc_discord.gui import theme
+    from lls_discord.gui import theme
 
     s, d = window.structure_view, window.data_view
     s.theme_combo.setCurrentText("dark")
@@ -674,9 +674,9 @@ def test_background_normalization(tmp_path):
     """data/norm - bkg/bkg_norm; raw background counts subtracted from normalized data are flagged."""
     from types import SimpleNamespace
 
-    from rmc_discord.data import volume
-    from rmc_discord.data.volume import Volume
-    from rmc_discord.gui.models.data import DataModel
+    from lls_discord.data import volume
+    from lls_discord.data.volume import Volume
+    from lls_discord.gui.models.data import DataModel
 
     edges = [np.linspace(-1, 1, 5)] * 3
     rng = np.random.default_rng(0)
@@ -723,7 +723,7 @@ def test_background_normalization(tmp_path):
 
 def test_poisson_fit_with_percentile_background(window):
     """Counts recovered from a maximum-likelihood volume; Poisson fit with a fixed percentile background."""
-    from rmc_discord.data.volume import Volume
+    from lls_discord.data.volume import Volume
 
     w = window
     model = w.session.model
@@ -777,7 +777,7 @@ def test_poisson_fit_with_percentile_background(window):
 
 def test_poisson_fit_with_measured_background(window):
     """data, norm, bkg and bkg_norm counts: the background is profiled bin by bin in a Poisson fit."""
-    from rmc_discord.data.volume import Volume
+    from lls_discord.data.volume import Volume
 
     w = window
     model = w.session.model
@@ -899,6 +899,6 @@ def test_participation_scan_in_the_refinement(window):
     fit, tables, record = rm.fit(st)
     assert [m["units"] for m in fit.scan] in ([("all",), ()], [(), ("all",)])
     assert record["scan"] is fit.scan and "(" in record["channels"]
-    from rmc_discord.gui.presenters.refinement import RefinementPresenter
+    from lls_discord.gui.presenters.refinement import RefinementPresenter
 
     assert "Participation scan" in RefinementPresenter._scan_note(fit.scan)

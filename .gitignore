@@ -161,4 +161,12 @@ make.bat
 *.cpp
 
 # written by versioningit at build time
-src/rmc_discord/_version.py
+src/lls_discord/_version.py
+
+# Generated API pages (sphinx-apidoc)
+docs/source/lls_discord*.rst
+docs/source/modules.rst
+
+# Test structures
+!tests/data/*.cif
+!tests/data/*.mcif
